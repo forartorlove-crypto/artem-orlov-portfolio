@@ -1,0 +1,509 @@
+{
+  "id": "second_call",
+  "title": "Второй звонок",
+  "source_sha256": "e0bdb0de712c6f0a3553439d89c68771cad6695eb7a0696a516477b4668b267e",
+  "initial_state": {
+    "world": {
+      "warning": false,
+      "double_shadow": false,
+      "duplicate": false,
+      "door": "closed",
+      "note": "none",
+      "livia_safe": false,
+      "threat": true,
+      "loop_closed": false
+    },
+    "knowledge": {
+      "audience": [],
+      "livia": [],
+      "severin": []
+    },
+    "emotions": {
+      "livia": "neutral",
+      "severin": "neutral"
+    }
+  },
+  "events": [
+    {
+      "id": "e1",
+      "source_ref": "beat 1",
+      "causes": [],
+      "consequence": "Получено предупреждение",
+      "actor": "severin",
+      "goal": "Защитить Ливию",
+      "obstacle": "Невозможный звонок",
+      "action": "receive_future_warning",
+      "target": "phone",
+      "preconditions": {
+        "warning": false
+      },
+      "effects": {
+        "warning": true
+      },
+      "requires_knowledge": [],
+      "reveals": {
+        "severin": [
+          "warning"
+        ],
+        "audience": [
+          "minute_offset"
+        ]
+      },
+      "emotion": {
+        "from": "neutral",
+        "to": "suspicion"
+      },
+      "dialogue": [
+        {
+          "id": "e1-l1",
+          "speaker": "severin",
+          "text": "Не открывай. Проверь тень.",
+          "intent": "предупредить"
+        }
+      ],
+      "props": [
+        "phone",
+        "clock"
+      ],
+      "visual_facts": [
+        "minute_offset",
+        "own_contact"
+      ],
+      "shot_functions": [
+        "detail"
+      ],
+      "approved_operations": [
+        "op_e1"
+      ],
+      "tags": [
+        "motive",
+        "clue"
+      ],
+      "critical": true
+    },
+    {
+      "id": "e2",
+      "source_ref": "beat 2",
+      "causes": [
+        "e1"
+      ],
+      "consequence": "Замечена двойная тень",
+      "actor": "severin",
+      "goal": "Проверить голос",
+      "obstacle": "Подмена просит открыть",
+      "action": "inspect_double_shadow",
+      "target": "door",
+      "preconditions": {
+        "warning": true
+      },
+      "effects": {
+        "double_shadow": true
+      },
+      "requires_knowledge": [
+        "warning"
+      ],
+      "reveals": {
+        "severin": [
+          "double_shadow"
+        ],
+        "audience": [
+          "double_shadow"
+        ]
+      },
+      "emotion": {
+        "from": "suspicion",
+        "to": "fear"
+      },
+      "dialogue": [
+        {
+          "id": "e2-l1",
+          "speaker": "livia",
+          "text": "Северин, открой. Руки заняты.",
+          "intent": "попросить открыть"
+        }
+      ],
+      "props": [
+        "door",
+        "chain"
+      ],
+      "visual_facts": [
+        "double_shadow"
+      ],
+      "shot_functions": [
+        "detail"
+      ],
+      "approved_operations": [
+        "op_e2",
+        "op_e2_equivalent"
+      ],
+      "tags": [
+        "conflict",
+        "clue"
+      ],
+      "critical": true
+    },
+    {
+      "id": "e3",
+      "source_ref": "beat 3",
+      "causes": [
+        "e2"
+      ],
+      "consequence": "Ливия обнаруживает копию",
+      "actor": "livia",
+      "goal": "Подойти к кабинету",
+      "obstacle": "У двери уже стоит копия",
+      "action": "discover_duplicate",
+      "target": "shadow",
+      "preconditions": {
+        "double_shadow": true
+      },
+      "effects": {
+        "duplicate": true
+      },
+      "requires_knowledge": [],
+      "reveals": {
+        "livia": [
+          "duplicate"
+        ],
+        "audience": [
+          "duplicate"
+        ]
+      },
+      "emotion": {
+        "from": "neutral",
+        "to": "fear"
+      },
+      "dialogue": [],
+      "props": [
+        "folder",
+        "door"
+      ],
+      "visual_facts": [
+        "two_figures"
+      ],
+      "shot_functions": [
+        "detail"
+      ],
+      "approved_operations": [
+        "op_e3"
+      ],
+      "tags": [
+        "clue"
+      ],
+      "critical": true
+    },
+    {
+      "id": "e4",
+      "source_ref": "beat 4",
+      "causes": [
+        "e3"
+      ],
+      "consequence": "Записка доставлена",
+      "actor": "severin",
+      "goal": "Предупредить не открывая",
+      "obstacle": "Дверь нельзя открыть",
+      "action": "slide_warning_note",
+      "target": "paper",
+      "preconditions": {
+        "duplicate": true,
+        "door": "closed"
+      },
+      "effects": {
+        "note": "delivered"
+      },
+      "requires_knowledge": [
+        "double_shadow"
+      ],
+      "reveals": {
+        "livia": [
+          "note"
+        ],
+        "audience": [
+          "note"
+        ]
+      },
+      "emotion": {
+        "from": "fear",
+        "to": "resolve"
+      },
+      "dialogue": [
+        {
+          "id": "e4-l1",
+          "speaker": "severin",
+          "text": "Ливия. На пол посмотри.",
+          "intent": "передать сигнал"
+        }
+      ],
+      "props": [
+        "paper",
+        "door"
+      ],
+      "visual_facts": [
+        "warning_note_under_door"
+      ],
+      "shot_functions": [
+        "detail"
+      ],
+      "approved_operations": [
+        "op_e4"
+      ],
+      "tags": [
+        "decision"
+      ],
+      "critical": true
+    },
+    {
+      "id": "e5",
+      "source_ref": "beat 5",
+      "causes": [
+        "e4"
+      ],
+      "consequence": "Ливия отошла, имитация раскрыта",
+      "actor": "livia",
+      "goal": "Уйти от копии",
+      "obstacle": "Копия повторяет движения и голос",
+      "action": "retreat_and_expose_mimic",
+      "target": "shadow",
+      "preconditions": {
+        "note": "delivered"
+      },
+      "effects": {
+        "livia_safe": true
+      },
+      "requires_knowledge": [
+        "note"
+      ],
+      "reveals": {
+        "audience": [
+          "mimic"
+        ],
+        "livia": [
+          "mimic"
+        ]
+      },
+      "emotion": {
+        "from": "fear",
+        "to": "resolve"
+      },
+      "dialogue": [
+        {
+          "id": "e5-l1",
+          "speaker": "silhouette",
+          "text": "Открой. Руки заняты.",
+          "intent": "обнаружить имитацию"
+        }
+      ],
+      "props": [
+        "paper",
+        "shadow"
+      ],
+      "visual_facts": [
+        "delayed_imitation"
+      ],
+      "shot_functions": [
+        "detail"
+      ],
+      "approved_operations": [
+        "op_e5"
+      ],
+      "tags": [
+        "clue"
+      ],
+      "critical": true
+    },
+    {
+      "id": "e6",
+      "source_ref": "beat 6",
+      "causes": [
+        "e5"
+      ],
+      "consequence": "Угроза исчезла",
+      "actor": "severin",
+      "goal": "Обезвредить копию",
+      "obstacle": "Тень у порога",
+      "action": "darken_and_dispel",
+      "target": "lamp",
+      "preconditions": {
+        "livia_safe": true,
+        "door": "closed"
+      },
+      "effects": {
+        "threat": false
+      },
+      "requires_knowledge": [],
+      "reveals": {
+        "severin": [
+          "safe"
+        ],
+        "audience": [
+          "safe"
+        ]
+      },
+      "emotion": {
+        "from": "resolve",
+        "to": "resolve"
+      },
+      "dialogue": [
+        {
+          "id": "e6-l1",
+          "speaker": "livia",
+          "text": "Ушло. Цепочку можешь снять.",
+          "intent": "подтвердить безопасность"
+        }
+      ],
+      "props": [
+        "lamp",
+        "door"
+      ],
+      "visual_facts": [
+        "shadow_retreat"
+      ],
+      "shot_functions": [
+        "detail"
+      ],
+      "approved_operations": [
+        "op_e6"
+      ],
+      "tags": [
+        "decision"
+      ],
+      "critical": true
+    },
+    {
+      "id": "e7",
+      "source_ref": "beat 7",
+      "causes": [
+        "e6"
+      ],
+      "consequence": "Открыто после исчезновения угрозы",
+      "actor": "severin",
+      "goal": "Убедиться в безопасности и источнике",
+      "obstacle": "Непонятный звонок",
+      "action": "open_and_check_own_number",
+      "target": "phone",
+      "preconditions": {
+        "threat": false,
+        "door": "closed"
+      },
+      "effects": {
+        "door": "open"
+      },
+      "requires_knowledge": [
+        "safe"
+      ],
+      "reveals": {
+        "severin": [
+          "own_number"
+        ],
+        "audience": [
+          "own_number"
+        ]
+      },
+      "emotion": {
+        "from": "resolve",
+        "to": "relief"
+      },
+      "dialogue": [
+        {
+          "id": "e7-l1",
+          "speaker": "livia",
+          "text": "Кто тебе позвонил?",
+          "intent": "выявить загадку"
+        }
+      ],
+      "props": [
+        "phone",
+        "clock",
+        "door"
+      ],
+      "visual_facts": [
+        "own_number_log"
+      ],
+      "shot_functions": [
+        "detail"
+      ],
+      "approved_operations": [
+        "op_e7"
+      ],
+      "tags": [
+        "clue"
+      ],
+      "critical": true
+    },
+    {
+      "id": "e8",
+      "source_ref": "beat 8",
+      "causes": [
+        "e7"
+      ],
+      "consequence": "Северин источник звонка",
+      "actor": "severin",
+      "goal": "Замкнуть предупреждение",
+      "obstacle": "Иначе прошлый Северин не узнает",
+      "action": "call_self_in_past",
+      "target": "phone",
+      "preconditions": {
+        "door": "open"
+      },
+      "effects": {
+        "loop_closed": true
+      },
+      "requires_knowledge": [
+        "own_number"
+      ],
+      "reveals": {
+        "audience": [
+          "self_source"
+        ]
+      },
+      "emotion": {
+        "from": "relief",
+        "to": "resolve"
+      },
+      "dialogue": [
+        {
+          "id": "e8-l1",
+          "speaker": "severin",
+          "text": "Не открывай. Проверь тень.",
+          "intent": "замкнуть причинную петлю"
+        }
+      ],
+      "props": [
+        "phone",
+        "clock"
+      ],
+      "visual_facts": [
+        "outgoing_past_timestamp"
+      ],
+      "shot_functions": [
+        "detail"
+      ],
+      "approved_operations": [
+        "op_e8"
+      ],
+      "tags": [
+        "resolution"
+      ],
+      "critical": true
+    }
+  ],
+  "required_tags": [
+    "conflict",
+    "motive",
+    "clue",
+    "resolution"
+  ],
+  "ending_event": "e8",
+  "final_state": {
+    "door": "open",
+    "threat": false,
+    "loop_closed": true
+  },
+  "loops": [
+    {
+      "receiver": "e1",
+      "origin": "e8",
+      "fact": "self_source"
+    }
+  ]
+}

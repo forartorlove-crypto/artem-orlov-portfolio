@@ -1,0 +1,249 @@
+{
+  "operations": {
+    "op_e1": {
+      "enabled": true,
+      "semantic": "receive_future_warning",
+      "actor": "severin",
+      "target": "phone",
+      "preconditions": {
+        "warning": false
+      },
+      "effects": {
+        "warning": true
+      },
+      "reveals": {
+        "severin": [
+          "warning"
+        ],
+        "audience": [
+          "minute_offset"
+        ]
+      },
+      "visible_facts": [
+        "minute_offset",
+        "own_contact"
+      ],
+      "props": [
+        "phone",
+        "clock"
+      ]
+    },
+    "op_e2": {
+      "enabled": true,
+      "semantic": "inspect_double_shadow",
+      "actor": "severin",
+      "target": "door",
+      "preconditions": {
+        "warning": true
+      },
+      "effects": {
+        "double_shadow": true
+      },
+      "reveals": {
+        "severin": [
+          "double_shadow"
+        ],
+        "audience": [
+          "double_shadow"
+        ]
+      },
+      "visible_facts": [
+        "double_shadow"
+      ],
+      "props": [
+        "door",
+        "chain"
+      ]
+    },
+    "op_e2_equivalent": {
+      "enabled": true,
+      "semantic": "inspect_double_shadow",
+      "actor": "severin",
+      "target": "door",
+      "preconditions": {
+        "warning": true
+      },
+      "effects": {
+        "double_shadow": true
+      },
+      "reveals": {
+        "severin": [
+          "double_shadow"
+        ],
+        "audience": [
+          "double_shadow"
+        ]
+      },
+      "visible_facts": [
+        "double_shadow"
+      ],
+      "props": [
+        "door",
+        "chain"
+      ]
+    },
+    "op_e3": {
+      "enabled": true,
+      "semantic": "discover_duplicate",
+      "actor": "livia",
+      "target": "shadow",
+      "preconditions": {
+        "double_shadow": true
+      },
+      "effects": {
+        "duplicate": true
+      },
+      "reveals": {
+        "livia": [
+          "duplicate"
+        ],
+        "audience": [
+          "duplicate"
+        ]
+      },
+      "visible_facts": [
+        "two_figures"
+      ],
+      "props": [
+        "folder",
+        "door"
+      ]
+    },
+    "op_e4": {
+      "enabled": true,
+      "semantic": "slide_warning_note",
+      "actor": "severin",
+      "target": "paper",
+      "preconditions": {
+        "duplicate": true,
+        "door": "closed"
+      },
+      "effects": {
+        "note": "delivered"
+      },
+      "reveals": {
+        "livia": [
+          "note"
+        ],
+        "audience": [
+          "note"
+        ]
+      },
+      "visible_facts": [
+        "warning_note_under_door"
+      ],
+      "props": [
+        "paper",
+        "door"
+      ]
+    },
+    "op_e5": {
+      "enabled": true,
+      "semantic": "retreat_and_expose_mimic",
+      "actor": "livia",
+      "target": "shadow",
+      "preconditions": {
+        "note": "delivered"
+      },
+      "effects": {
+        "livia_safe": true
+      },
+      "reveals": {
+        "audience": [
+          "mimic"
+        ],
+        "livia": [
+          "mimic"
+        ]
+      },
+      "visible_facts": [
+        "delayed_imitation"
+      ],
+      "props": [
+        "paper",
+        "shadow"
+      ]
+    },
+    "op_e6": {
+      "enabled": true,
+      "semantic": "darken_and_dispel",
+      "actor": "severin",
+      "target": "lamp",
+      "preconditions": {
+        "livia_safe": true,
+        "door": "closed"
+      },
+      "effects": {
+        "threat": false
+      },
+      "reveals": {
+        "severin": [
+          "safe"
+        ],
+        "audience": [
+          "safe"
+        ]
+      },
+      "visible_facts": [
+        "shadow_retreat"
+      ],
+      "props": [
+        "lamp",
+        "door"
+      ]
+    },
+    "op_e7": {
+      "enabled": true,
+      "semantic": "open_and_check_own_number",
+      "actor": "severin",
+      "target": "phone",
+      "preconditions": {
+        "threat": false,
+        "door": "closed"
+      },
+      "effects": {
+        "door": "open"
+      },
+      "reveals": {
+        "severin": [
+          "own_number"
+        ],
+        "audience": [
+          "own_number"
+        ]
+      },
+      "visible_facts": [
+        "own_number_log"
+      ],
+      "props": [
+        "phone",
+        "clock",
+        "door"
+      ]
+    },
+    "op_e8": {
+      "enabled": true,
+      "semantic": "call_self_in_past",
+      "actor": "severin",
+      "target": "phone",
+      "preconditions": {
+        "door": "open"
+      },
+      "effects": {
+        "loop_closed": true
+      },
+      "reveals": {
+        "audience": [
+          "self_source"
+        ]
+      },
+      "visible_facts": [
+        "outgoing_past_timestamp"
+      ],
+      "props": [
+        "phone",
+        "clock"
+      ]
+    }
+  }
+}

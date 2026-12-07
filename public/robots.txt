@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://forartorlove-crypto.github.io/artem-orlov-portfolio/sitemap.xml

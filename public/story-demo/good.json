@@ -1,0 +1,318 @@
+{
+  "source_hash": "8ceda868dc98c5d45d46d4c3fd3e0d77f904fe5b2fb40e460e670a54e72484e8",
+  "catalog_hash": "0a0548ffc4badba2a1ab0dea9731139745e15ae843988be89614b8414dce4d15",
+  "loops": [
+    {
+      "receiver": "e1",
+      "origin": "e8",
+      "fact": "self_source"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "e1",
+      "operation": "op_e1",
+      "actor": "severin",
+      "goal": "Защитить Ливию",
+      "obstacle": "Невозможный звонок",
+      "emotion": {
+        "from": "neutral",
+        "to": "suspicion"
+      },
+      "start_frame": 0,
+      "end_frame": 90,
+      "action_frame": 15,
+      "shots": [
+        {
+          "id": "e1-s1",
+          "start_frame": 0,
+          "end_frame": 90,
+          "function": "detail",
+          "shown_facts": [
+            "minute_offset",
+            "own_contact"
+          ],
+          "visible_props": [
+            "phone",
+            "clock"
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "e1-l1",
+          "speaker": "severin",
+          "text": "Не открывай. Проверь тень.",
+          "intent": "предупредить",
+          "start_frame": 20,
+          "end_frame": 65
+        }
+      ]
+    },
+    {
+      "event_id": "e2",
+      "operation": "op_e2",
+      "actor": "severin",
+      "goal": "Проверить голос",
+      "obstacle": "Подмена просит открыть",
+      "emotion": {
+        "from": "suspicion",
+        "to": "fear"
+      },
+      "start_frame": 90,
+      "end_frame": 180,
+      "action_frame": 105,
+      "shots": [
+        {
+          "id": "e2-s1",
+          "start_frame": 90,
+          "end_frame": 180,
+          "function": "detail",
+          "shown_facts": [
+            "double_shadow"
+          ],
+          "visible_props": [
+            "door",
+            "chain"
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "e2-l1",
+          "speaker": "livia",
+          "text": "Северин, открой. Руки заняты.",
+          "intent": "попросить открыть",
+          "start_frame": 110,
+          "end_frame": 155
+        }
+      ]
+    },
+    {
+      "event_id": "e3",
+      "operation": "op_e3",
+      "actor": "livia",
+      "goal": "Подойти к кабинету",
+      "obstacle": "У двери уже стоит копия",
+      "emotion": {
+        "from": "neutral",
+        "to": "fear"
+      },
+      "start_frame": 180,
+      "end_frame": 270,
+      "action_frame": 195,
+      "shots": [
+        {
+          "id": "e3-s1",
+          "start_frame": 180,
+          "end_frame": 270,
+          "function": "detail",
+          "shown_facts": [
+            "two_figures"
+          ],
+          "visible_props": [
+            "folder",
+            "door"
+          ]
+        }
+      ],
+      "dialogue": []
+    },
+    {
+      "event_id": "e4",
+      "operation": "op_e4",
+      "actor": "severin",
+      "goal": "Предупредить не открывая",
+      "obstacle": "Дверь нельзя открыть",
+      "emotion": {
+        "from": "fear",
+        "to": "resolve"
+      },
+      "start_frame": 270,
+      "end_frame": 360,
+      "action_frame": 285,
+      "shots": [
+        {
+          "id": "e4-s1",
+          "start_frame": 270,
+          "end_frame": 360,
+          "function": "detail",
+          "shown_facts": [
+            "warning_note_under_door"
+          ],
+          "visible_props": [
+            "paper",
+            "door"
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "e4-l1",
+          "speaker": "severin",
+          "text": "Ливия. На пол посмотри.",
+          "intent": "передать сигнал",
+          "start_frame": 290,
+          "end_frame": 335
+        }
+      ]
+    },
+    {
+      "event_id": "e5",
+      "operation": "op_e5",
+      "actor": "livia",
+      "goal": "Уйти от копии",
+      "obstacle": "Копия повторяет движения и голос",
+      "emotion": {
+        "from": "fear",
+        "to": "resolve"
+      },
+      "start_frame": 360,
+      "end_frame": 450,
+      "action_frame": 375,
+      "shots": [
+        {
+          "id": "e5-s1",
+          "start_frame": 360,
+          "end_frame": 450,
+          "function": "detail",
+          "shown_facts": [
+            "delayed_imitation"
+          ],
+          "visible_props": [
+            "paper",
+            "shadow"
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "e5-l1",
+          "speaker": "silhouette",
+          "text": "Открой. Руки заняты.",
+          "intent": "обнаружить имитацию",
+          "start_frame": 380,
+          "end_frame": 425
+        }
+      ]
+    },
+    {
+      "event_id": "e6",
+      "operation": "op_e6",
+      "actor": "severin",
+      "goal": "Обезвредить копию",
+      "obstacle": "Тень у порога",
+      "emotion": {
+        "from": "resolve",
+        "to": "resolve"
+      },
+      "start_frame": 450,
+      "end_frame": 540,
+      "action_frame": 465,
+      "shots": [
+        {
+          "id": "e6-s1",
+          "start_frame": 450,
+          "end_frame": 540,
+          "function": "detail",
+          "shown_facts": [
+            "shadow_retreat"
+          ],
+          "visible_props": [
+            "lamp",
+            "door"
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "e6-l1",
+          "speaker": "livia",
+          "text": "Ушло. Цепочку можешь снять.",
+          "intent": "подтвердить безопасность",
+          "start_frame": 470,
+          "end_frame": 515
+        }
+      ]
+    },
+    {
+      "event_id": "e7",
+      "operation": "op_e7",
+      "actor": "severin",
+      "goal": "Убедиться в безопасности и источнике",
+      "obstacle": "Непонятный звонок",
+      "emotion": {
+        "from": "resolve",
+        "to": "relief"
+      },
+      "start_frame": 540,
+      "end_frame": 630,
+      "action_frame": 555,
+      "shots": [
+        {
+          "id": "e7-s1",
+          "start_frame": 540,
+          "end_frame": 630,
+          "function": "detail",
+          "shown_facts": [
+            "own_number_log"
+          ],
+          "visible_props": [
+            "phone",
+            "clock",
+            "door"
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "e7-l1",
+          "speaker": "livia",
+          "text": "Кто тебе позвонил?",
+          "intent": "выявить загадку",
+          "start_frame": 560,
+          "end_frame": 605
+        }
+      ]
+    },
+    {
+      "event_id": "e8",
+      "operation": "op_e8",
+      "actor": "severin",
+      "goal": "Замкнуть предупреждение",
+      "obstacle": "Иначе прошлый Северин не узнает",
+      "emotion": {
+        "from": "relief",
+        "to": "resolve"
+      },
+      "start_frame": 630,
+      "end_frame": 720,
+      "action_frame": 645,
+      "shots": [
+        {
+          "id": "e8-s1",
+          "start_frame": 630,
+          "end_frame": 720,
+          "function": "detail",
+          "shown_facts": [
+            "outgoing_past_timestamp"
+          ],
+          "visible_props": [
+            "phone",
+            "clock"
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "e8-l1",
+          "speaker": "severin",
+          "text": "Не открывай. Проверь тень.",
+          "intent": "замкнуть причинную петлю",
+          "start_frame": 650,
+          "end_frame": 695
+        }
+      ]
+    }
+  ]
+}
